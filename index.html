@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для Алсу 💗</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="hearts">
+        <span>♡</span>
+        <span>♥</span>
+        <span>♡</span>
+        <span>♥</span>
+        <span>♡</span>
+        <span>♥</span>
+    </div>
+
+    <section class="page active" id="page1">
+        <div class="content">
+            <div class="flower">🌷</div>
+            <p class="small-title">A SPECIAL DAY FOR YOU</p>
+            <h1>Для самой<br>прекрасной сестры<br><span>Алсунчикс</span></h1>
+            <p class="description">
+                Сегодня этот маленький мир создан
+                специально для тебя...
+            </p>
+            <button onclick="nextPage(2)">Открыть сюрприз 💗</button>
+        </div>
+    </section>
+
+    <section class="page" id="page2">
+        <div class="content">
+            <div class="flower">💌</div>
+            <p class="small-title">A LETTER FOR YOU</p>
+            <h2>Дорогая Алсу!</h2>
+            <p class="message">
+                Я хочу пожелать тебе бесконечного счастья,
+                искренней любви, исполнения самых заветных желаний
+                и множества поводов улыбаться. Ты для меня не просто сожитель или старший ребенок моей мамы. Ты моя
+                самая любимая старшая сестра, которую я бесконечно люблю.
+                <br><br>
+                Пусть каждый твой день будет наполнен
+                теплом, радостью и приятными моментами.
+                Ты заслуживаешь всего самого прекрасного и лучшего!
+            </p>
+            <button onclick="nextPage(3)">Продолжить ♡</button>
+        </div>
+    </section>
+
+    <section class="page" id="page3">
+        <div class="content">
+            <div class="flower">🎀</div>
+            <p class="small-title">YOU ARE SPECIAL</p>
+            <h2>Знаешь, почему ты особенная?</h2>
+
+            <div class="compliments">
+                <div>🌸 Твои руки делают людей красивее</div>
+                <div>🦋 Твои шутки делают жизнь длиннее</div>
+                <div>💗 Твоя поддержка дает шанс идти вперед и не останавливаться</div>
+                <div>✨ Твоя любовь делает этот мир лучше</div>
+            </div>
+
+            <button onclick="nextPage(4)">Ещё кое-что... 💕</button>
+        </div>
+    </section>
+
+    <section class="page" id="page4">
+        <div class="content">
+            <div class="flower">💖</div>
+            <p class="small-title">WITH ALL MY LOVE</p>
+            <h1>Я тебя<br><span>люблю!</span></h1>
+
+            <p class="message">
+                Алсу, никогда не забывай,
+                насколько ты нужная и любимая.
+                Пусть все твои жизненные преграды не станут для тебя достаточерй причиной для того, чтобы отпустить
+                руки.
+                <br><br>
+                Спасибо, что ты есть у меня.
+                Будь самой счастливой всегда всегда, ни смотря ни на что! ♡
+            </p>
+
+            <button onclick="showSurprise()">
+                Нажми на меня 💗
+            </button>
+
+            <p id="surprise" class="surprise">
+                Ты — самая горячо любимая и неповторимая сестра! 🌷
+            </p>
+        </div>
+    </section>
+
+    <script>
+        function nextPage(number) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            document.getElementById('page' + number)
+                .classList.add('active');
+        }
+
+        function showSurprise() {
+            document.getElementById('surprise')
+                .classList.add('show');
+        }
+    </script>
+
+</body>
+
+</html>

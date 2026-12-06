@@ -1,0 +1,228 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(
+        135deg,
+        #fff0f5,
+        #fbd5e5,
+        #fce4ec,
+        #ffeaf2
+    );
+    color: #a64d70;
+}
+
+/* Плавающие сердечки */
+
+.hearts span {
+    position: fixed;
+    bottom: -50px;
+    color: rgba(224, 120, 160, 0.35);
+    font-size: 30px;
+    animation: float 10s infinite ease-in;
+    z-index: 0;
+}
+
+.hearts span:nth-child(1) { left: 10%; animation-delay: 0s; }
+.hearts span:nth-child(2) { left: 25%; animation-delay: 3s; }
+.hearts span:nth-child(3) { left: 45%; animation-delay: 1s; }
+.hearts span:nth-child(4) { left: 65%; animation-delay: 5s; }
+.hearts span:nth-child(5) { left: 80%; animation-delay: 2s; }
+.hearts span:nth-child(6) { left: 92%; animation-delay: 4s; }
+
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Страницы */
+
+.page {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(30px);
+    transition: 0.8s ease;
+    z-index: 1;
+}
+
+.page.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.content {
+    width: 100%;
+    max-width: 650px;
+    padding: 45px 35px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(255,255,255,0.8);
+    border-radius: 35px;
+    box-shadow: 0 15px 50px rgba(190, 100, 140, 0.15);
+    backdrop-filter: blur(15px);
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.flower {
+    font-size: 65px;
+    margin-bottom: 15px;
+    animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    50% {
+        transform: scale(1.12) rotate(5deg);
+    }
+}
+
+.small-title {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: #d58ba9;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+h1 {
+    font-size: clamp(42px, 8vw, 75px);
+    line-height: 1.15;
+    color: #b65c83;
+    font-weight: 600;
+}
+
+h1 span {
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.5em;
+    color: #df82a8;
+}
+
+h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 55px;
+    color: #cf7098;
+    margin-bottom: 25px;
+}
+
+.description,
+.message {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #98617b;
+    margin: 25px 0;
+}
+
+button {
+    border: none;
+    outline: none;
+    padding: 16px 35px;
+    margin-top: 20px;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #edacc6, #d77fa5);
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(215, 127, 165, 0.3);
+    transition: 0.4s;
+}
+
+button:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 12px 25px rgba(215, 127, 165, 0.45);
+}
+
+.compliments {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.compliments div {
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 20px;
+    font-size: 14px;
+    color: #a75e7e;
+    transition: 0.3s;
+}
+
+.compliments div:hover {
+    transform: scale(1.04);
+    background: #ffe0ed;
+}
+
+.surprise {
+    opacity: 0;
+    transform: translateY(15px);
+    transition: 0.7s;
+    margin-top: 25px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 30px;
+}
+
+.surprise.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Для телефонов */
+
+@media (max-width: 600px) {
+    .content {
+        padding: 35px 20px;
+    }
+
+    h2 {
+        font-size: 43px;
+    }
+
+    .message {
+        font-size: 13px;
+    }
+
+    button {
+        font-size: 12px;
+        padding: 14px 25px;
+    }
+}
